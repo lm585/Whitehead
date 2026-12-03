@@ -12153,6 +12153,39 @@ g8 <- g7[ g7$C4A.int %in% 1:3,]
  text(5.2, 1, "base (n=34)", col="blue", pos=4)
  abline(v = seq(-100,5,1), lty = 5, lwd = 0.75, col = "blue")
 
+#############################################################
+linyong@fry24 /lab/page_human_data/linyong2/gtex-dna-sra-download$ prefetch --ngc /lab/solexa_page/linyong/gtex-dna/dir-dna-sra/prj_6177_D12900.ngc  --max-size u   cart_prj6177_202612022348.krt
+2026-12-03T05:02:45 prefetch.3.2.1: Downloading kart file 'cart_prj6177_202612022348.krt'
+2026-12-03T05:02:45 prefetch.3.2.1: Checking the sizes of kart files...
+2026-12-03T05:02:45 prefetch.3.2.1: 1) Resolving 'phg000520.v2.GTEx_MidPoint_WGS_SNP_CNV.genotype-calls-vcf.c1.GRU.tar'...
+2026-12-03T05:02:47 prefetch.3.2.1: Current preference is set to retrieve SRA Normalized Format files with full base quality scores
+2026-12-03T05:02:47 prefetch.3.2.1: Downloading the files...
+2026-12-03T05:02:47 prefetch.3.2.1: 1) Downloading 'phg000520.v2.GTEx_MidPoint_WGS_SNP_CNV.genotype-calls-vcf.c1.GRU.tar'...
+2026-12-03T05:02:47 prefetch.3.2.1:  Downloading via HTTPS...
+2026-12-03T05:27:49 prefetch.3.2.1 int: transfer incomplete while reading file within network system module - Failed to stream 'phg000520.v2.GTEx_MidPoint_WGS_SNP_CNV.genotype-calls-vcf.c1.GRU.tar': reading as file...
+2026-12-03T05:28:44 prefetch.3.2.1:  HTTPS download succeed
+2026-12-03T05:28:44 prefetch.3.2.1:   verifying 'phg000520.v2.GTEx_MidPoint_WGS_SNP_CNV.genotype-calls-vcf.c1.GRU.tar'...
+2026-12-03T05:28:44 prefetch.3.2.1: 1) 'phg000520.v2.GTEx_MidPoint_WGS_SNP_CNV.genotype-calls-vcf.c1.GRU.tar' was downloaded successfully
+
+
+linyong@fry24 /lab/page_human_data/linyong2/gtex-dna-sra-download$ prefetch --ngc  /lab/solexa_page/linyong/gtex-dna/dir-dna-sra/prj_6177_D12900.ngc  --max-size u  cart_prj6177_202612030055.krt
+
+linyongmao@Linyong-Mao-MBP16-2019 dir-GTExV8 % cat script-gscript-cyp21
+#
+gzip -cd GTEx_Analysis_20150112_v6_WholeGenomeSeq_147Indiv_SV.vcf.gz|head -200 | awk 'NF > 100' | head -1 > temp
+gzip -cd GTEx_Analysis_20150112_v6_WholeGenomeSeq_147Indiv_SV.vcf.gz|grep 31971910 >> temp
+gzip -cd GTEx_Analysis_20150112_v6_WholeGenomeSeq_147Indiv_SV.vcf.gz|grep 32004642 >> temp
+cat temp | head -1 | cut -f 3,9,10-1234 | awk 'BEGIN {FS = "\t"; OFS = "\t"} {for(i = 1; i <= NF; i++) print  $i}'  > out
+cat temp | awk 'NR == 2' | cut -f 3,9,10-1234 | awk 'BEGIN {FS = "\t"; OFS = "\t"} {for(i = 1; i <= NF; i++) print  $i}'  | sed 's/:/   /g' | cut   -f 2-6 > out1
+paste out out1 > res
+mv res out
+cat temp | awk 'NR == 3' | cut -f 3,9,10-1234 | awk 'BEGIN {FS = "\t"; OFS = "\t"} {for(i = 1; i <= NF; i++) print  $i}'  | sed 's/:/   /g' | cut   -f 2-5 > out1
+paste out out1 > res
+mv res out
+
+cat out | awk 'NR > 1' > out2
+
+linyongmao@Linyong-Mao-MBP16-2019 dir-GTExV8 % bash script-gscript-cyp21
 
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
