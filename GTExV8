@@ -12187,6 +12187,61 @@ cat out | awk 'NR > 1' > out2
 
 linyongmao@Linyong-Mao-MBP16-2019 dir-GTExV8 % bash script-gscript-cyp21
 
+###
+> t1 <- read.delim("out2")
+ dim(t1)
+ colnames(t1)[2:6] <- paste("gstrip.cyp21a1p", colnames(t1)[2:6], sep="." )
+ colnames(t1)[7:10] <- paste("gstrip.cyp21a2", colnames(t1)[7:10], sep="." )
+ dim(t1)
+# [1] 147  10
+ head(t1)
+ t13.copy$id <- sub("-", "@", t13.copy$V1)
+ t13.copy$id <- gsub("-.*", "", t13.copy$id)
+ t13.copy$id <- sub( "@", "-", t13.copy$id)
+ t14 <- merge(t13.copy, t1, by.x="id", by.y="FORMAT")
+ dim(t14)
+# [1] 139  35
+t14$gstrip.cyp21.tot <- t14$gstrip.cyp21a1p.CN + t14$gstrip.cyp21a2.CN.1
+ boxplot(t14$cyp21.tot ~ t14$gstrip.cyp21.tot, outcol="white")
+ beeswarm(t14$cyp21.tot ~ t14$gstrip.cyp21.tot, add=T)
+ abline(h = seq(0,10000,1/2), lty = 5, lwd = 0.5, col = "grey")
+ abline(h = seq(0,10000,1), lty = 5, lwd = 0.5, col = "blue")
+ l1 <- lm(t14$cyp21.tot ~ t14$gstrip.cyp21.tot)
+ s1 <- summary(l1)
+ text(2, 7.2, paste("r.squared=", round(s1$r.squared, digits=3)), pos=2)
+
+  boxplot(t14$cyp21.tot ~ t14$cyp21.tot.int, outcol="white")
+ beeswarm(t14$cyp21.tot ~ t14$cyp21.tot.int, add=T)
+ abline(h = seq(0,10000,1/2), lty = 5, lwd = 0.5, col = "grey")
+  abline(h = seq(0,10000,1), lty = 5, lwd = 0.5, col = "blue")
+ l1 <- lm(t14$cyp21.tot ~ t14$cyp21.tot.int)
+ s1 <- summary(l1)
+ text(2, 7.2, paste("r.squared=", round(s1$r.squared, digits=3)), pos=2)
+
+ boxplot(t14$cyp21.tot ~ t14$c4.tot.no.intron9.int, outcol="white")
+ beeswarm(t14$cyp21.tot ~ t14$c4.tot.no.intron9.int, add=T)
+ abline(h = seq(0,10000,1/2), lty = 5, lwd = 0.5, col = "grey")
+  abline(h = seq(0,10000,1), lty = 5, lwd = 0.5, col = "blue")
+ l1 <- lm(t14$cyp21.tot ~ t14$c4.tot.no.intron9.int)
+ s1 <- summary(l1)
+ text(2, 7.2, paste("r.squared=", round(s1$r.squared, digits=3)), pos=2)
+
+ t14$c4a.add.c4b.6bp.cn <- t14$c4a.6bp.cn + t14$c4b.6bp.cn
+ t14$c4a.add.c4b.6bp.cn.int <- round(t14$c4a.add.c4b.6bp.cn)
+  boxplot(t14$cyp21.tot ~ t14$c4a.add.c4b.6bp.cn.int, outcol="white")
+  beeswarm(t14$cyp21.tot ~ t14$c4a.add.c4b.6bp.cn.int, add=T)
+  abline(h = seq(0,10000,1/2), lty = 5, lwd = 0.5, col = "grey")
+   abline(h = seq(0,10000,1), lty = 5, lwd = 0.5, col = "blue")
+  l1 <- lm(t14$cyp21.tot ~ t14$c4a.add.c4b.6bp.cn.int)
+  s1 <- summary(l1)
+  text(2, 7.2, paste("r.squared=", round(s1$r.squared, digits=3)), pos=2)
+
+
+
+ t15 <- t14[ , c(7,8,9,10,36)]
+ t15$c4a.add.c4b.6bp.cn <- t14$c4a.6bp.cn + t14$c4b.6bp.cn
+ t15$c4a.add.c4b.6bp.cn.int <- round(t15$c4a.add.c4b.6bp.cn)
+
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
                     geneID name SRR6366221 SRR6366222 SRR6366223 SRR6366226 SRR6366227 SRR6366228 SRR6366231 SRR6366232 SRR6366236 SRR6366237
