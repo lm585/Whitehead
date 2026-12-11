@@ -12278,6 +12278,39 @@ legend(
   pt.cex = 1.5                   # Optional: increases square size
 )
 
+###
+> gstrip <- t14
+> dim(gstrip)
+[1] 139  38
+ g7 <- merge(g6, gstrip, by.x="SUBJID", by.y="id")
+ dim(g7)
+# [1] 86 63
+ dim(t12)
+# [1] 838  11
+ dim(merge(t12, gstrip, by.x="SUBJID.1", by.y="id"))
+# [1] 139  48
+ boxplot( log2(g7$ENSG00000231852.9) ~ round(g7$CYP21A2.x), outcol="white")
+ beeswarm(log2(g7$ENSG00000231852.9) ~ round(g7$CYP21A2.x), add=T)
+ abline(h = seq(-200,10000,1), lty = 5, lwd = 0.5, col = "blue")
+
+ boxplot( log2(g7$ENSG00000231852.9) ~ g7$gstrip.cyp21a2.CN.1, outcol="white")
+ beeswarm(log2(g7$ENSG00000231852.9) ~ g7$gstrip.cyp21a2.CN.1, add=T)
+ abline(h = seq(-200,10000,1), lty = 5, lwd = 0.5, col = "blue")
+
+ x <- g7[ round(g7$CYP21A2.x) == 2, ]$ENSG00000231852.9
+ y <- g7[ round(g7$CYP21A2.x) == 3, ]$ENSG00000231852.9
+ z <- g7[ round(g7$CYP21A2.x) == 4, ]$ENSG00000231852.9
+ t.test(log2(x),log2(y))
+ t.test(log2(y),log2(z))
+ t.test(log2(x),log2(z))
+
+ x <- g6[ round(g6$CYP21A2) == 2, ]$ENSG00000231852.9
+ y <- g6[ round(g6$CYP21A2) == 3, ]$ENSG00000231852.9
+ z <- g6[ round(g6$CYP21A2) == 4, ]$ENSG00000231852.9
+ t.test(log2(x),log2(y))
+ t.test(log2(y),log2(z))
+ t.test(log2(x),log2(z))
+
 
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
