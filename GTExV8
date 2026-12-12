@@ -12311,6 +12311,16 @@ legend(
  t.test(log2(y),log2(z))
  t.test(log2(x),log2(z))
 
+#########################
+ m <- 0:5
+for(i in 0:5) {
+ g7 <- g6[ round(g6$CYP21A1P) == i,]
+ dim(g7)  
+ m[i+1] <-  mean(log2(g7$ENSG00000290788.1+0.01))
+}
+m
+ plot(log2(g6$ENSG00000290788.1+0.01) ~ log2(round(g6$CYP21A1P) + 0.1), cex=0.5)
+ points( log2(0:5 + 0.1), m, pch='-', col="red", cex=2)
 
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
