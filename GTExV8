@@ -12312,7 +12312,8 @@ legend(
  t.test(log2(x),log2(z))
 
 #########################
- m <- 0:5
+532 Nerve - Tibial tissue
+m <- 0:5
 for(i in 0:5) {
  g7 <- g6[ round(g6$CYP21A1P) == i,]
  dim(g7)  
@@ -12321,6 +12322,12 @@ for(i in 0:5) {
 m
  plot(log2(g6$ENSG00000290788.1+0.01) ~ log2(round(g6$CYP21A1P) + 0.1), cex=0.5)
  points( log2(0:5 + 0.1), m, pch='-', col="red", cex=2)
+
+
+> save(t11.1kg, t13.copy, gstrip, file = "selected_vars.gtex.1kg.gstrip.RData")
+
+532 Nerve - Tibial tissue
+
 
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
