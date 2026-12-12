@@ -12282,6 +12282,7 @@ legend(
 > gstrip <- t14
 > dim(gstrip)
 [1] 139  38
+###574 Thyroid
  g7 <- merge(g6, gstrip, by.x="SUBJID", by.y="id")
  dim(g7)
 # [1] 86 63
@@ -12327,6 +12328,16 @@ m
 > save(t11.1kg, t13.copy, gstrip, file = "selected_vars.gtex.1kg.gstrip.RData")
 
 532 Nerve - Tibial tissue
+> g7 <- merge(g6, gstrip, by.x="SUBJID", by.y="id")
+> dim(g7)
+[1] 88 63
+
+> dim(merge(t13.copy, gstrip, by.x="id", by.y="id"))
+[1] 139  63
+> length(unique(gstrip$id))
+[1] 139
+> length(unique(gstrip$c4.tot.no.intron9.int))
+[1] 6
 
 
 #############################################################
