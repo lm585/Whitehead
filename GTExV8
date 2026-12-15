@@ -12339,6 +12339,54 @@ m
 > length(unique(gstrip$c4.tot.no.intron9.int))
 [1] 6
 
+######
+Sekar, nature 2016
+> ceu <-  c(2,18,72,10,1)
+>  c2 <- ceu / sum(ceu)
+> round(c2, digits=2)
+[1] 0.02 0.17 0.70 0.10 0.01
+ g9 <- g6[ order(g6$c4b),]
+ g9$simu.cn <- -1
+ sum(round(dim(g9)[1] * c2))
+ c3 <- round(dim(g9)[1] * c2)
+ c4 <- c3
+
+for(j in 2:length(c4)) {
+ c4[j] = c4[j-1] + c4[j]
+ }
+ c4
+# [1]culmulative   6  51 345 515 526 532
+# [1]c3            6  45 294 170  11   6
+
+ for(i in 1:dim(g9)[1]){
+ if(i <= c4[1])
+ {
+  ##6 CN zero
+  g9$simu.cn[i] <- 0
+ }
+ for(j in 2:length(c4)){
+ if(i > c4[j-1] & i <= c4[j])
+ {
+   g9$simu.cn[i] = j-1
+ }
+ }
+}
+
+ plot(1:dim(g9)[1], g9$simu.cn)
+ plot(g9$c4b, g9$simu.cn)
+  abline(v = seq(-100,1000,1), lty = 5, lwd = 0.5, col = "blue")
+ lm3 <- lm(log2(g9$ENSG00000224389.9) ~ log2(g9$c4b - 0.2) + g9$t.SMRIN + log10(g9$t.SMTSISCH + 1300) + g9$SEX.x + g9$age_value + g9$body_mass_index )
+ lm3 <- lm(log2(g9$ENSG00000224389.9) ~ log2(round(g9$simu.cn) + 0.1) + g9$t.SMRIN + log10(g9$t.SMTSISCH + 1300) + g9$SEX.x + g9$age_value + g9$body_mass_index )
+ s <- summary(lm3)
+ s
+> t14 <- merge(t13.copy, g6, by.x="id", by.y="SUBJID")
+> dim(t14)
+[1] 574  51
+> lm3 <- lm(log2(t14$ENSG00000224389.9) ~ log2(t14$c4b.6bp.cn+ 0.1/5) + t14$t.SMRIN + log10(t14$t.SMTSISCH + 1300) + t14$SEX.x + t14$age_value + t14$body_mass_index )
+> s <- summary(lm3)
+> s
+> lm3 <- lm(log2(t14$ENSG00000224389.9) ~ log2(round(t14$c4b.6bp.cn) + 0.1/5) + t14$t.SMRIN + log10(t14$t.SMTSISCH + 1300) + t14$SEX.x + t14$age_value + t14$body_mass_index )
+
 
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
