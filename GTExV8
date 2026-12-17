@@ -12458,6 +12458,23 @@ linyong@fry24 /lab/page_human_data/linyong2/gtex-dna-sra-download/phg000830.v1.G
 > dim(t1)
 [1] 635   8
 
+> colnames(t1) <- paste("imputed", colnames(t1), sep=".")
+> g7 <- merge(g6, t1, by.x="SUBJID", by.y="imputed.Sample_ID")
+> dim(g7)
+[1] 441  33
+> dim(g6)
+[1] 574  26
+> dim(t1)
+[1] 635   8
+> lm3 <- lm(log2(g7$ENSG00000244731.10) ~ log2(round(g7$c4a)+0.1)  + g7$t.SMRIN + log10(g7$t.SMTSISCH + 1300) + g7$SEX.x + g7$age_value + g7$body_mass_index )
+  s3 <- summary(lm3)
+  s3
+> g8 <- merge(g7, t13.copy, by.x="SUBJID", by.y="id")
+> dim(g8)
+[1] 441  58
+> lm3 <- lm(log2(g8$ENSG00000244731.10) ~ log2(round(g8$c4a)+0.1)  + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+  s3 <- summary(lm3)
+  s3
 
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
