@@ -12502,6 +12502,22 @@ linyong@fry24 /lab/page_human_data/linyong2/gtex-dna-sra-download/phg000830.v1.G
 > lm3 <- lm(log2(g8$ENSG00000244731.10) ~ log2(round(g8$c4a)+0.1)  + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
   s3 <- summary(lm3)
   s3
+#####################################
+-rw-r--r--    1 linyongmao  staff    16K Dec 19 23:13 phased_chr6.tsv
+-rw-r--r--    1 linyongmao  staff   236B Dec 19 23:59 script-phased_chr6.tsv
+-rw-r--r--    1 linyongmao  staff    14K Dec 19 23:18 temp_phased_chr6.tsv
+
+linyongmao@Linyong-Mao-MBP16-2019 dir-GTExV8 % cat script-phased_chr6.tsv
+#
+cat  temp_phased_chr6.tsv | while read ll
+do
+ id=`echo "$ll" | cut -f 1`
+ a=`echo "$ll" | cut -f 2,3 | grep -o A | wc -l | awk '{print $1}' `
+ b=`echo "$ll" | cut -f 2,3 | grep -o B | wc -l | awk '{print $1}' `
+ echo "$id      $a      $b"
+done
+linyongmao@Linyong-Mao-MBP16-2019 dir-GTExV8 % bash script-phased_chr6.tsv > temp
+
 
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
