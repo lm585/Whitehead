@@ -12518,6 +12518,71 @@ do
 done
 linyongmao@Linyong-Mao-MBP16-2019 dir-GTExV8 % bash script-phased_chr6.tsv > temp
 
+###################################################
+linyong@c5b9 /lab/page_human_data/linyong2/gtex-dna-sra-download/phg000830.v1.GTEx_WGS_additional.genotype-calls-vcf.c1$ cat R-script-lm-c4 
+
+ t1 <- read.delim("out", header=F)
+ colnames(t1) <- c("id", "impute.c4a", "impute.c4b")
+load("../thyroid.g6.RData")
+ g7 <- merge(g6, t1, by.x="SUBJID", by.y="id")
+ dim(g7)
+# [1] 441  28
+ lm3 <- lm(log2(g7$ENSG00000244731.10) ~ log2(g7$impute.c4a + 0.1) + g7$t.SMRIN + log10(g7$t.SMTSISCH + 1300) + g7$SEX.x + g7$age_value + g7$body_mass_index )
+ s3 <- summary(lm3)
+ s3
+
+ lm4 <- lm(log2(g7$ENSG00000224389.9) ~ log2(g7$impute.c4b + 0.1) + g7$t.SMRIN + log10(g7$t.SMTSISCH + 1300) + g7$SEX.x + g7$age_value + g7$body_mass_index )
+ s4 <- summary(lm4)
+ s4
+
+linyong@c5b9 /lab/page_human_data/linyong2/gtex-dna-sra-download/phg000830.v1.GTEx_WGS_additional.genotype-calls-vcf.c1$ cat script-run-imputec4
+#
+
+t=1
+cat phased_chr6.tsv | head -1 | while read ll
+do
+ echo $t
+vcf="GTEx_Analysis_20160115_v7_WholeGenomeSeq_635Ind_PASS_AB02_GQ20_HETX_MISS15_PLINKQC.PIR.vcf.gz"
+out="phased_imputec4"
+build=37 
+# build=37
+declare -A reg=( ["37"]="6:24894177-33890574" ["38"]="chr6:24893949-33922797" )
+
+bcftools view --no-version "$vcf" -r ${reg[$build]} | \
+  java -Xmx8g -jar $HOME/res/beagle.25Nov19.28d.jar gt=/dev/stdin \
+  ref=$HOME/res/MHC_haplotypes_CEU_HapMap3_ref_panel.GRCh$build.vcf.gz out="$out" \
+  map=<(bcftools query -f "%CHROM\t%POS\n" $HOME/res/MHC_haplotypes_CEU_HapMap3_ref_panel.GRCh$build.vcf.gz | \
+  awk '{print $1"\t.\t"$2/1e7"\t"$2}')
+
+ls -l "$out.vcf.gz"
+
+declare -A reg=( ["37"]="6:31948000-31948000" ["38"]="chr6:31980223-31980223" )
+
+echo ${reg[$build]}
+
+bcftools index -ft "$out.vcf.gz" && \
+bcftools query -f "[%SAMPLE\t%ALT\t%GT\n]" "$out.vcf.gz" -r ${reg[$build]} | tr -d '[<>]' | \
+  awk -F"\t" -v OFS="\t" '{split($2,a,","); a["0"]="NA"; split($3,b,"|"); \
+  print $1,a[b[1]],a[b[2]]}' > "$out.tsv"
+
+mv "$out.tsv" ${out}.${t}.tsv
+ls -l ${out}.${t}.tsv
+
+cat  ${out}.${t}.tsv  | while read line
+do
+ id=`echo "$line" | cut -f 1`
+ a=`echo "$line" | cut -f 2,3 | grep -o "A." | wc -l | awk '{print $1}' `
+ b=`echo "$line" | cut -f 2,3 | grep -o "A." | wc -l | awk '{print $1}' `
+ echo "$id	$a	$b"
+done > out
+
+head out 
+
+Rscript R-script-lm-c4
+
+ t=`expr $t + 1`
+done
+
 
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
