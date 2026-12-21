@@ -12572,7 +12572,7 @@ cat  ${out}.${t}.tsv  | while read line
 do
  id=`echo "$line" | cut -f 1`
  a=`echo "$line" | cut -f 2,3 | grep -o "A." | wc -l | awk '{print $1}' `
- b=`echo "$line" | cut -f 2,3 | grep -o "A." | wc -l | awk '{print $1}' `
+ b=`echo "$line" | cut -f 2,3 | grep -o "B." | wc -l | awk '{print $1}' `
  echo "$id	$a	$b"
 done > out
 
