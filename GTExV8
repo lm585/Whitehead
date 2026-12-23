@@ -12583,6 +12583,15 @@ Rscript R-script-lm-c4
  t=`expr $t + 1`
 done
 
+###
+linyongmao@Linyong-Mao-MBP16-2019 dir-GTExV8 % cp phased_imputec4.1run.tsv     temp
+linyongmao@Linyong-Mao-MBP16-2019 dir-GTExV8 % cat temp | awk '{print $2 "\n" $3}' | sed 's/-[0-9]$//' | sed 's/-other//' | sort | uniq -c
+ 573 AL-BL
+ 342 AL-BS
+> boxplot(g7$c4a ~ g7$impute.c4a, outcol="white", xlab="imputed C4A CN", cex.lab=1.4)
+> beeswarm(g7$c4a ~ g7$impute.c4a, add=T, cex=0.5, col="red")
+>   abline(h = seq(0,10000,1/2), lty = 5, lwd = 0.5, col = "blue")
+
 
 #############################################################
 > t1 <- read.delim("../autism/mouse-mg-rnaseq-Thion.txt")
