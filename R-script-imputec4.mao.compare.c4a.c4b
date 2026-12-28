@@ -1,0 +1,148 @@
+for (index in 1:54  ) {
+t1 <- read.delim("dir-gtex-website-data/sample-tissue.2colum", header=F)
+file <- read.delim("gtex-54tiss.txt", header=F)
+tissue = file[index,1]
+tissue = file[index,1]
+t2 <- t1[ t1$V2 == tissue, ]
+ t2$id <- gsub("-", ".", t2$V1)
+ t2$id <- paste(t2$id, ".", sep="")
+ raw2 <- raw[, colnames(raw) %in% t2$id ]
+ str1 <- paste(tissue, dim(raw2)[2], sep="\t")
+ cat(str1)
+ cat("\n")
+ rownames(raw2) <- raw$geneID
+y <- DGEList(counts=raw2)
+y <- calcNormFactors(y)
+med <- data.frame(y$counts[,1])
+med$logic <- TRUE
+d <- cpm(y)
+for(i in 1:dim(y)[1]) {
+ med$logic[i] <- median(d[i,]) >= 0.1
+}
+####median >= 1 for pathway genes
+### y<-y[med$logic,]
+print(dim(y))
+
+diff <- as.data.frame(cpm(y))
+gene.name <- raw[, 1:2]
+ gene.name[ gene.name$name %in% c("C4A", "C4B", "CYP21A2", "ENSG00000290788"),]
+#                    geneID            name
+#  25277  ENSG00000224389.9             C4B
+#  30323  ENSG00000231852.9         CYP21A2
+#  37237 ENSG00000244731.10             C4A
+#  62195  ENSG00000290788.1 ENSG00000290788
+  g1 <- gene.name[ gene.name$name %in% c("C4A", "C4B", "CYP21A2", "ENSG00000290788"),]$geneID
+g2 <- as.data.frame( t(diff[ rownames(diff) %in% g1,]))
+ str(g2)
+ g2$sample <- rownames(g2)
+ g3 <- merge(g2, info, by.x="sample", by.y="sid")
+ dim(g3)
+#  [1] 258  11
+ dim(info)
+#  [1] 22951     7
+ g4 <- merge(g3, t12, by.x="SUBJID", by.y="SUBJID")
+ dim(g4)
+#  [1] 233  21
+ g5 <- merge(g4, rin, by.x="SAMPID", by.y="t.SAMPID")
+ dim(g5)
+#  [1] 233  23
+ t5 <- read.delim("gtex-981subjects-tsvs/subject.tsv")
+ info3 <- t5[, c(16,31,46, 106)]
+ head(info3)
+#    age_value body_mass_index source_subject_id height
+#  1        49           21.41         GTEX-YB5E     68
+ g6 <- merge(g5, info3, by.x="SUBJID", by.y="source_subject_id")
+ dim(g6)
+# [1] 233  26
+if(dim(g4)[1] >= 67 & dim(g6[ g6$SEX.x == 2,])[1] >= 10 & dim(g6[ g6$SEX.x == 1,])[1] >= 10) {
+ g7 <- merge(g6, t13.copy, by.x="SUBJID", by.y="id")
+ dim(g7)
+# [1] 574  51
+ t1 <- read.delim("phased_imputec4.1run.tsv.cn", header=F)
+ colnames(t1) <- c("id", "impute.c4a", "impute.c4b")
+ g8 <- merge(g7, t1, by.x="SUBJID", by.y="id")
+ dim(g8)
+# [1] 441  53
+
+if(min(g8$ENSG00000244731.10) == 0) {
+ exp.c4a <- g8$ENSG00000244731.10 + 0.01
+}
+ else {
+ exp.c4a <- g8$ENSG00000244731.10 
+}
+
+if(min(g8$ENSG00000224389.9) == 0) {
+ exp.c4b <- g8$ENSG00000224389.9 + 0.01
+}
+ else {
+ exp.c4b <- g8$ENSG00000224389.9
+}
+
+ lm3 <- lm(log2(exp.c4a) ~ log2(round(g8$c4a.x) +0.1) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+
+ lm3 <- lm(log2(exp.c4a) ~ log2((g8$c4a.x) - 0.2) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+lm3 <- lm(log2(exp.c4b) ~ log2(round(g8$c4b.x) +0.1) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+
+ lm3 <- lm(log2(exp.c4b) ~ log2((g8$c4b.x) - 0.2) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+
+lm3 <- lm(log2(exp.c4a) ~ log2(round(g8$c4a.6bp.cn) +0.1) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+
+ lm3 <- lm(log2(exp.c4a) ~ log2((g8$c4a.6bp.cn) + 0.1) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+lm3 <- lm(log2(exp.c4b) ~ log2(round(g8$c4b.6bp.cn) +0.1) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+
+ lm3 <- lm(log2(exp.c4b) ~ log2((g8$c4b.6bp.cn) +0.1) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+ lm3 <- lm(log2(exp.c4a) ~ log2((g8$impute.c4a) + 0.1) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+ lm3 <- lm(log2(exp.c4b) ~ log2((g8$impute.c4b) +0.1) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
+ s3 <- summary(lm3)
+ print(s3$coefficients)
+ print(s3$r.squared)
+ print(dim(g8))
+
+
+}
+}
