@@ -12638,6 +12638,51 @@ m1 <- matrix(-999, nrow=50, ncol=11)
  df2 <- df1[ df1$c4b.6bp.p < 1e-10,]
  df2
  text(-log10(df2$c4b.6bp.p), -log10(df2$c4b.6bp.int.p), df2$tissue, pos=1, cex=0.5, col="red")
+######
+> m1 <- matrix(-999, nrow=50, ncol=11)
+  df1 <- as.data.frame(m1)
+  colnames(df1) <- c("tissue", "c4a.x.coef", "c4a.x.p", "c4a.x.int.coef", "c4a.x.int.p", "c4a.6bp.coef", "c4a.6bp.p", "c4a.6bp.int.coef", "c4a.6bp.int.p", "impute.c4a.coef", "impute.c4a.p")
+ 
+  df1 <- df1[1:44,]
+  system("cat imputec4.mao.compare.txt| grep c4a.x | grep -v round > out")
+  t1 <- read.table("out", header=F)
+ head(t1)
+ df1$c4a.x.coef <- t1$V4
+  df1$c4a.x.p <- t1$V7
+ head(df1)
+
+system("cat imputec4.mao.compare.txt| grep c4a.x | grep  round > out")
+  t1 <- read.table("out", header=F)
+  df1$c4a.x.int.coef <- t1$V4
+  df1$c4a.x.int.p <- t1$V7
+
+system("cat imputec4.mao.compare.txt| grep c4a.6bp | grep -v round > out")
+ t1 <- read.table("out", header=F)
+ df1$c4a.6bp.coef <- t1$V4
+ df1$c4a.6bp.p <- t1$V7
+
+system("cat imputec4.mao.compare.txt| grep c4a.6bp | grep  round > out")
+ t1 <- read.table("out", header=F)
+ df1$c4a.6bp.int.coef <- t1$V4
+ df1$c4a.6bp.int.p <- t1$V7
+ 
+ system("cat imputec4.mao.compare.txt| grep impute.c4a > out")
+ t1 <- read.table("out", header=F)
+ df1$impute.c4a.coef <- t1$V4
+ df1$impute.c4a.p <- t1$V7
+
+ system(" cat imputec4.mao.compare.txt| grep 'log2(round(g8$c4a.x)' -B 10 | awk 'NR % 12 == 1'  > out")
+ t1 <- read.delim("out", header=F, sep="\t")
+ df1$tissue <- t1$V1
+
+ plot(-log10(df1$c4a.x.int.p), -log10(df1$c4a.x.p), cex.lab=1.5)
+ x1 = -10:5
+  y1=x1
+  abline(lm(y1 ~ x1), col="blue")
+   abline(h = seq(-100,100,1), lty = 5, lwd = 0.5, col = "gray")
+  abline(h = seq(-100,100,5), lty = 5, lwd = 0.5, col = "blue")
+  abline(v = seq(-100,100,1), lty = 5, lwd = 0.5, col = "gray")
+  abline(v = seq(-100,100,5), lty = 5, lwd = 0.5, col = "blue")
 
 #########
 lm3 <- lm(log2(g8$ENSG00000224389.9) ~ log2((g8$c4b.6bp.cn) +0.1) + g8$t.SMRIN + log10(g8$t.SMTSISCH + 1300) + g8$SEX.x + g8$age_value + g8$body_mass_index )
